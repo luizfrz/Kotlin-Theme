@@ -3,7 +3,7 @@
   "displayName": "Kotlin Theme",
   "description": "Cores para Kotlin, Gradle (.kts) e Jetpack Compose. Projeto não oficial, sem vínculo com a JetBrains.",
   "version": "1.0.0",
-  "publisher": "SEU-PUBLISHER",
+  "publisher": "Kotlin-Theme",
   "license": "MIT",
   "engines": {
     "vscode": "^1.90.0"
