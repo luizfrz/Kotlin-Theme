@@ -5,6 +5,10 @@
   "version": "1.0.0",
   "publisher": "Kotlin-Theme",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/luizfrz/Kotlin-Theme.git"
+  },
   "engines": {
     "vscode": "^1.90.0"
   },
