@@ -1,0 +1,59 @@
+{
+  "name": "kotlin-theme",
+  "displayName": "Kotlin Theme",
+  "description": "Cores para Kotlin, Gradle (.kts) e Jetpack Compose. Projeto não oficial, sem vínculo com a JetBrains.",
+  "version": "1.0.0",
+  "publisher": "SEU-PUBLISHER",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Themes",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "kotlin",
+    "kts",
+    "gradle",
+    "jetpack compose",
+    "android",
+    "theme",
+    "syntax highlighting"
+  ],
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#1b1d27",
+    "theme": "dark"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "kotlin",
+        "extensions": [
+          ".kt",
+          ".kts"
+        ],
+        "aliases": [
+          "Kotlin"
+        ]
+      }
+    ],
+    "grammars": [
+      {
+        "scopeName": "kotlin-theme.injection",
+        "path": "./syntaxes/kotlin-extra.tmLanguage.json",
+        "injectTo": [
+          "source.kotlin"
+        ]
+      }
+    ],
+    "themes": [
+      {
+        "label": "Kotlin Theme",
+        "uiTheme": "vs-dark",
+        "path": "./themes/kotlin-theme-color-theme.json"
+      }
+    ]
+  }
+}
