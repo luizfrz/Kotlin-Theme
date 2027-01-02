@@ -1,8 +1,8 @@
 {
   "name": "kotlin-theme",
   "displayName": "Kotlin Theme",
-  "description": "Cores para Kotlin, Gradle (.kts) e Jetpack Compose. Projeto não oficial, sem vínculo com a JetBrains.",
-  "version": "1.0.0",
+  "description": "Compilador, depurador e tema de cores para Kotlin no VS Code. Projeto não oficial, sem vínculo com a JetBrains.",
+  "version": "1.1.0",
   "publisher": "Kotlin-Theme",
   "license": "MIT",
   "repository": {
@@ -13,11 +13,15 @@
     "vscode": "^1.90.0"
   },
   "categories": [
-    "Themes",
-    "Programming Languages"
+    "Programming Languages",
+    "Debuggers",
+    "Themes"
   ],
   "keywords": [
     "kotlin",
+    "kotlinc",
+    "compiler",
+    "debugger",
     "kts",
     "gradle",
     "jetpack compose",
@@ -29,6 +33,36 @@
   "galleryBanner": {
     "color": "#1b1d27",
     "theme": "dark"
+  },
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onLanguage:kotlin",
+    "onDebugResolve:kotlinc",
+    "onDebugInitialConfigurations:kotlinc"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "O tema e as cores funcionam sempre. Compilar, executar e depurar exigem uma pasta confiável.",
+      "restrictedConfigurations": [
+        "kotlinTheme.compiler.javaHome",
+        "kotlinTheme.compiler.kotlinHome",
+        "kotlinTheme.compiler.args",
+        "kotlinTheme.compiler.classpath",
+        "kotlinTheme.compiler.outputDirectory",
+        "kotlinTheme.compiler.compileOnSave"
+      ]
+    },
+    "virtualWorkspaces": {
+      "supported": "limited",
+      "description": "Somente o tema e as cores funcionam em pastas virtuais."
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
   },
   "contributes": {
     "languages": [
@@ -57,6 +91,270 @@
         "label": "Kotlin Theme",
         "uiTheme": "vs-dark",
         "path": "./themes/kotlin-theme-color-theme.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "kotlinTheme.compile",
+        "title": "Compilar",
+        "category": "Kotlin",
+        "icon": "$(tools)"
+      },
+      {
+        "command": "kotlinTheme.run",
+        "title": "Executar",
+        "category": "Kotlin",
+        "icon": "$(play)"
+      },
+      {
+        "command": "kotlinTheme.debug",
+        "title": "Depurar",
+        "category": "Kotlin",
+        "icon": "$(debug-alt)"
+      },
+      {
+        "command": "kotlinTheme.buildJar",
+        "title": "Gerar JAR executável",
+        "category": "Kotlin",
+        "icon": "$(package)"
+      },
+      {
+        "command": "kotlinTheme.showOutput",
+        "title": "Mostrar saída do compilador",
+        "category": "Kotlin"
+      }
+    ],
+    "menus": {
+      "editor/title/run": [
+        {
+          "command": "kotlinTheme.run",
+          "when": "resourceLangId == kotlin && resourceFilename =~ /^(?!.*\\.gradle\\.kts$).*\\.kts?$/",
+          "group": "1_run@1"
+        },
+        {
+          "command": "kotlinTheme.debug",
+          "when": "resourceLangId == kotlin && resourceExtname == .kt",
+          "group": "1_run@2"
+        },
+        {
+          "command": "kotlinTheme.compile",
+          "when": "resourceLangId == kotlin && resourceExtname == .kt",
+          "group": "2_build@1"
+        },
+        {
+          "command": "kotlinTheme.buildJar",
+          "when": "resourceLangId == kotlin && resourceExtname == .kt",
+          "group": "2_build@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "kotlinTheme.compile",
+          "when": "editorLangId == kotlin"
+        },
+        {
+          "command": "kotlinTheme.run",
+          "when": "editorLangId == kotlin"
+        },
+        {
+          "command": "kotlinTheme.debug",
+          "when": "editorLangId == kotlin"
+        },
+        {
+          "command": "kotlinTheme.buildJar",
+          "when": "editorLangId == kotlin"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Kotlin: compilador",
+      "properties": {
+        "kotlinTheme.compiler.kotlinHome": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Pasta do compilador Kotlin (a que contém `lib/kotlin-compiler.jar`). Vazio: detecção automática.",
+          "scope": "machine-overridable"
+        },
+        "kotlinTheme.compiler.javaHome": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Pasta do JDK 17 ou superior. Vazio: detecção automática.",
+          "scope": "machine-overridable"
+        },
+        "kotlinTheme.compiler.scope": {
+          "type": "string",
+          "default": "auto",
+          "markdownDescription": "Quais arquivos compilar junto com o atual.",
+          "enum": [
+            "auto",
+            "file",
+            "project"
+          ],
+          "enumDescriptions": [
+            "Todos os .kt da pasta src (ou src/main/kotlin) que contém o arquivo; fora dela, só o arquivo.",
+            "Somente o arquivo atual.",
+            "Como auto, mas fora de src compila todos os .kt da pasta aberta."
+          ],
+          "scope": "resource"
+        },
+        "kotlinTheme.compiler.outputDirectory": {
+          "type": "string",
+          "default": "build",
+          "markdownDescription": "Pasta de saída, relativa à pasta aberta. As classes ficam na subpasta `kotlinc-classes`, que é recriada a cada compilação.",
+          "scope": "resource"
+        },
+        "kotlinTheme.compiler.classpath": {
+          "type": "array",
+          "default": [
+            "libs/*.jar"
+          ],
+          "markdownDescription": "Bibliotecas usadas ao compilar e executar. Aceita pastas, arquivos `.jar` e `pasta/*.jar`.",
+          "items": {
+            "type": "string"
+          },
+          "scope": "resource"
+        },
+        "kotlinTheme.compiler.args": {
+          "type": "array",
+          "default": [],
+          "markdownDescription": "Argumentos extras do `kotlinc`, por exemplo `-Werror`.",
+          "items": {
+            "type": "string"
+          },
+          "scope": "resource"
+        },
+        "kotlinTheme.compiler.compileOnSave": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Compila ao salvar um `.kt`, atualizando o painel Problemas.",
+          "scope": "resource"
+        },
+        "kotlinTheme.compiler.codeLens": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Mostra **Executar** e **Depurar** acima da função `main`.",
+          "scope": "resource"
+        }
+      }
+    },
+    "breakpoints": [
+      {
+        "language": "kotlin"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "kotlinc",
+        "label": "Kotlin (kotlinc)",
+        "languages": [
+          "kotlin"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "required": [
+              "file"
+            ],
+            "properties": {
+              "file": {
+                "type": "string",
+                "description": "Arquivo .kt que contém o main.",
+                "default": "${file}"
+              },
+              "mainClass": {
+                "type": "string",
+                "description": "Classe principal. Vazio: deduzida do arquivo."
+              },
+              "args": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Argumentos do programa.",
+                "default": []
+              },
+              "vmArgs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Argumentos da JVM.",
+                "default": []
+              },
+              "cwd": {
+                "type": "string",
+                "description": "Pasta de trabalho do programa.",
+                "default": "${workspaceFolder}"
+              },
+              "env": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Variáveis de ambiente."
+              },
+              "console": {
+                "type": "string",
+                "description": "Onde o programa roda. O console interno não aceita entrada do teclado.",
+                "enum": [
+                  "integratedTerminal",
+                  "internalConsole",
+                  "externalTerminal"
+                ],
+                "default": "integratedTerminal"
+              },
+              "showToString": {
+                "type": "boolean",
+                "default": true,
+                "description": "Usa o toString() dos objetos para mostrá-los. Desative se algum toString() tiver efeitos colaterais."
+              }
+            }
+          },
+          "attach": {
+            "required": [
+              "port"
+            ],
+            "properties": {
+              "hostName": {
+                "type": "string",
+                "description": "Endereço da JVM.",
+                "default": "127.0.0.1"
+              },
+              "port": {
+                "type": "number",
+                "default": 5005,
+                "description": "Porta JDWP."
+              },
+              "showToString": {
+                "type": "boolean",
+                "default": true,
+                "description": "Usa o toString() dos objetos para mostrá-los. Desative se algum toString() tiver efeitos colaterais."
+              }
+            }
+          }
+        },
+        "configurationSnippets": [
+          {
+            "label": "Kotlin: depurar arquivo",
+            "description": "Compila com o kotlinc e depura o arquivo atual.",
+            "body": {
+              "type": "kotlinc",
+              "request": "launch",
+              "name": "Kotlin: depurar arquivo",
+              "file": "^\"\\${file}\""
+            }
+          },
+          {
+            "label": "Kotlin: conectar a uma JVM",
+            "description": "Conecta a uma JVM iniciada com -agentlib:jdwp.",
+            "body": {
+              "type": "kotlinc",
+              "request": "attach",
+              "name": "Kotlin: conectar a uma JVM",
+              "hostName": "127.0.0.1",
+              "port": 5005
+            }
+          }
+        ]
       }
     ]
   }

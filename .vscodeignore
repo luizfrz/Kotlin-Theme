@@ -1,2 +1,7 @@
-*.vsix
 PUBLICAR.md
+*.vsix
+.gitignore
+test/**
+exemplo/**
+docs/**
+**/build/**
