@@ -3,6 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const vscode = require('vscode');
+const { openColorPanel } = require('./colorPanel');
 const compiler = require('./compiler');
 const sources = require('./sources');
 const toolchain = require('./toolchain');
@@ -37,6 +38,7 @@ function activate(context) {
     command('run', run),
     command('debug', debug),
     command('buildJar', buildJar),
+    command('chooseColors', () => openColorPanel(context)),
     command('showOutput', () => output.show(true)),
     vscode.languages.registerCodeLensProvider({ language: 'kotlin', scheme: 'file' }, { provideCodeLenses }),
     vscode.debug.registerDebugConfigurationProvider(DEBUG_TYPE, {

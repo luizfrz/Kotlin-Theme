@@ -2,7 +2,7 @@
   "name": "kotlin-theme",
   "displayName": "Kotlin Theme",
   "description": "Compilador, depurador e tema de cores para Kotlin no VS Code. Projeto não oficial, sem vínculo com a JetBrains.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "publisher": "Kotlin-Theme",
   "license": "MIT",
   "repository": {
@@ -122,6 +122,12 @@
         "command": "kotlinTheme.showOutput",
         "title": "Mostrar saída do compilador",
         "category": "Kotlin"
+      },
+      {
+        "command": "kotlinTheme.chooseColors",
+        "title": "Escolher cores da sintaxe",
+        "category": "Kotlin",
+        "icon": "$(symbol-color)"
       }
     ],
     "menus": {
@@ -145,6 +151,11 @@
           "command": "kotlinTheme.buildJar",
           "when": "resourceLangId == kotlin && resourceExtname == .kt",
           "group": "2_build@2"
+        },
+        {
+          "command": "kotlinTheme.chooseColors",
+          "when": "resourceLangId == kotlin",
+          "group": "3_theme@1"
         }
       ],
       "commandPalette": [

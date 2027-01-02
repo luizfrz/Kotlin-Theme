@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0
+
+- Painel para escolher as cores da sintaxe, com prévia, paletas prontas e restauração.
+- README explica como a extensão funciona.
+
 ## 1.1.0
 
 - Compilação com o `kotlinc`, com erros e avisos no painel Problemas.

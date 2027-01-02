@@ -9,6 +9,7 @@ Compila, executa e depura **Kotlin** no VS Code, com um tema escuro e destaque d
 ## Sumário
 
 - [O que a extensão entrega](#o-que-a-extensão-entrega)
+- [Como funciona](#como-funciona)
 - [Requisitos](#requisitos)
 - [Instalação](#instalação)
 - [Primeiros passos](#primeiros-passos)
@@ -17,6 +18,7 @@ Compila, executa e depura **Kotlin** no VS Code, com um tema escuro e destaque d
 - [Depurar](#depurar)
 - [Configurações](#configurações)
 - [Tema](#tema)
+- [Escolher as cores](#escolher-as-cores)
 - [Paleta](#paleta)
 - [O que as regras extras reconhecem](#o-que-as-regras-extras-reconhecem)
 - [Personalização](#personalização)
@@ -33,8 +35,36 @@ Compila, executa e depura **Kotlin** no VS Code, com um tema escuro e destaque d
 | Execução | Roda o `main` de um `.kt` ou um script `.kts` no terminal, e gera JAR executável |
 | Depurador | Breakpoints, passos, variáveis, expressões e exceções, com um adaptador próprio sobre a JDI do JDK |
 | Tema e gramática | Cores do editor e regras extras de sintaxe |
+| Seletor de cores | Painel para trocar a cor de cada elemento da sintaxe, com prévia e paletas prontas |
 
 A extensão não traz um compilador embutido: ela integra o `kotlinc` ao editor.
+
+## Como funciona
+
+Ao abrir um arquivo Kotlin, o VS Code ativa a extensão. A partir daí, cada parte segue um caminho:
+
+**Compilar e executar**
+
+1. A extensão localiza o JDK e o `kotlinc` na máquina.
+2. Salva os arquivos Kotlin abertos e decide quais `.kt` entram na compilação.
+3. Roda o `kotlinc`, que gera as classes em `build/kotlinc-classes`.
+4. Lê a saída do compilador e transforma cada erro ou aviso em um item do painel **Problemas**.
+5. Em **Executar**, inicia o programa com o `java` do JDK, no terminal.
+
+**Depurar**
+
+1. Compila como acima. Se houver erro, a depuração não começa.
+2. Inicia o programa suspenso e ligado ao depurador por uma conexão local.
+3. Um adaptador em Java se conecta ao programa pela JDI e conversa com o VS Code pelo Debug Adapter Protocol.
+4. O adaptador traduz os dois lados: um clique na margem vira um breakpoint na JVM, e os objetos da JVM viram as variáveis mostradas no painel.
+
+**Colorir**
+
+1. A gramática Kotlin instalada divide o código em elementos, e a gramática extra refina essa divisão.
+2. O tema dá uma cor a cada elemento.
+3. As cores escolhidas no painel são gravadas nas suas configurações e têm prioridade sobre as do tema.
+
+A extensão não acessa a internet nem envia dados: tudo roda na sua máquina.
 
 ## Requisitos
 
@@ -57,7 +87,7 @@ Para usar só o tema, JDK e `kotlinc` são dispensáveis.
 git clone https://github.com/luizfrz/Kotlin-Theme.git
 cd Kotlin-Theme
 npx @vscode/vsce package
-code --install-extension kotlin-theme-1.1.0.vsix
+code --install-extension kotlin-theme-1.2.0.vsix
 ```
 
 ### A partir de um arquivo `.vsix`
@@ -80,6 +110,7 @@ Os mesmos comandos estão no botão ▷ do editor e na paleta de comandos:
 | **Kotlin: Executar** | Compila e roda no terminal; em `.kts`, roda o script |
 | **Kotlin: Depurar** | Compila e inicia o depurador |
 | **Kotlin: Gerar JAR executável** | Gera um `.jar` com a biblioteca padrão do Kotlin incluída |
+| **Kotlin: Escolher cores da sintaxe** | Abre o painel de cores |
 | **Kotlin: Mostrar saída do compilador** | Abre a saída completa do `kotlinc` |
 
 ## Compilar
@@ -184,7 +215,21 @@ Pressione `Ctrl+K Ctrl+T` (no macOS, `Cmd+K Cmd+T`) e escolha **Kotlin Theme**.
 
 A gramática de injeção **complementa** a gramática Kotlin instalada, não a substitui. Como usa nomes de escopo padrão do TextMate, suas regras também valem com outros temas.
 
+## Escolher as cores
+
+Execute **Kotlin: Escolher cores da sintaxe** na paleta de comandos (`Ctrl+Shift+P`) ou no menu ao lado do botão ▷.
+
+![Painel de escolha das cores da sintaxe, com prévia](docs/cores.png)
+
+- Clique no quadrado de cor ou digite o código, como `#82aaff`. A prévia e o editor mudam na hora.
+- Use uma das paletas prontas: **Padrão**, **Suave**, **Vibrante** ou **Alto contraste**. Ela substitui as cores escolhidas antes.
+- **Restaurar** volta um elemento à cor original; a paleta **Padrão** restaura todos.
+
+As escolhas valem só para o **Kotlin Theme** e ficam no seu `settings.json`, em `editor.tokenColorCustomizations` e `editor.semanticTokenColorCustomizations`. Como o tema também colore outras linguagens, elas acompanham a mudança. Regras que você escreveu à mão em `textMateRules` são mantidas.
+
 ## Paleta
+
+Cores originais do tema.
 
 ### Sintaxe
 
@@ -238,7 +283,7 @@ As regras são testadas nessa ordem de prioridade quando coincidem na mesma posi
 
 ## Personalização
 
-É possível sobrescrever cores no `settings.json` sem editar a extensão:
+O [painel de cores](#escolher-as-cores) cobre os elementos principais. Para um ajuste mais fino, escreva regras no `settings.json`:
 
 ```json
 {
@@ -309,6 +354,8 @@ Clique no nome da linguagem na barra de status e selecione **Kotlin**.
 ├── package.json                  # manifesto da extensão
 ├── src/
 │   ├── extension.js              # comandos, CodeLens e configuração de depuração
+│   ├── colors.js                 # elementos, paletas e gravação das cores
+│   ├── colorPanel.js             # painel de escolha das cores
 │   ├── compiler.js               # chamada do kotlinc e leitura dos erros
 │   ├── sources.js                # arquivos a compilar e localização do main
 │   └── toolchain.js              # detecção do JDK e do Kotlin
