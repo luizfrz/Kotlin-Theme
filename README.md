@@ -1,5 +1,7 @@
 # Kotlin Theme
 
+<img src="icon.png" width="128" alt="Ícone: camaleão feito de linhas de código">
+
 Compila, executa e depura **Kotlin** no VS Code, com um tema escuro e destaque de sintaxe extra para Kotlin, scripts **Gradle (`.kts`)** e **Jetpack Compose**.
 
 > Projeto não oficial, sem vínculo com a JetBrains.
@@ -352,6 +354,7 @@ Clique no nome da linguagem na barra de status e selecione **Kotlin**.
 ```text
 .
 ├── package.json                  # manifesto da extensão
+├── icon.png                      # ícone (256x256), gerado de docs/icon.svg
 ├── src/
 │   ├── extension.js              # comandos, CodeLens e configuração de depuração
 │   ├── colors.js                 # elementos, paletas e gravação das cores

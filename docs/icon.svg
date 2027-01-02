@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Camaleão feito de linhas de código, com um breakpoint no olho</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#352a63"/><stop offset="1" stop-color="#14161f"/></linearGradient>
+    <linearGradient id="skin" gradientUnits="userSpaceOnUse" x1="30" y1="180" x2="236" y2="80">
+      <stop offset="0" stop-color="#c3e88d"/><stop offset=".28" stop-color="#7fe3c4"/><stop offset=".5" stop-color="#82aaff"/><stop offset=".72" stop-color="#c792ea"/><stop offset="1" stop-color="#ff7e9d"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+  <!-- galho -->
+  <path d="M104 212 H232" stroke="#59608a" stroke-width="13" stroke-linecap="round"/>
+  <!-- patas, com os dedos em pinça -->
+  <g fill="none" stroke="url(#skin)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M122 160 L112 184 L124 206"/><path d="M172 150 L188 178 L178 206"/>
+  </g>
+  <!-- cauda em espiral -->
+  <path d="M92 138 C50 130 20 156 22 188 C24 218 52 234 74 222 C94 211 94 184 76 177 C61 171 48 184 54 196" fill="none" stroke="url(#skin)" stroke-width="17" stroke-linecap="round"/>
+  <!-- corpo e cabeça com a crista -->
+  <path d="M74 142 C74 94 104 66 142 62 C138 48 134 36 128 24 C160 26 190 38 210 62 C226 80 238 98 238 110 C238 122 226 128 210 128 C198 128 192 136 186 146 C174 166 152 176 124 174 C94 172 74 164 74 142Z" fill="url(#skin)"/>
+  <!-- linhas de código -->
+  <g stroke="#1b1d27" stroke-opacity=".62" stroke-width="11" stroke-linecap="round">
+    <path d="M114 94 H142"/><path d="M98 117 H108 M126 117 H158"/><path d="M98 140 H130 M148 140 H160"/>
+  </g>
+  <!-- boca -->
+  <path d="M235 107 C220 112 206 112 194 108" fill="none" stroke="#1b1d27" stroke-opacity=".7" stroke-width="6" stroke-linecap="round"/>
+  <!-- olho: breakpoint -->
+  <circle cx="184" cy="77" r="23" fill="#1b1d27"/><circle cx="184" cy="77" r="14.5" fill="#ff3d57"/><circle cx="189" cy="72" r="4.5" fill="#fff"/>
+</svg>

@@ -3,6 +3,7 @@
 ## 1.2.0
 
 - Painel para escolher as cores da sintaxe, com prévia, paletas prontas e restauração.
+- Novo ícone: um camaleão feito de linhas de código.
 - README explica como a extensão funciona.
 
 ## 1.1.0
